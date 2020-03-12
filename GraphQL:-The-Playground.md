@@ -4,7 +4,7 @@ Toy around, use the API and when you'd like API access to the endpoint for use t
 
 Use the embedded GraphiQL explorer below to run queries. The GraphiQL Explorer is accessible at https://my.nosto.com/account-id/graphql
 
-<img width="1440" alt="screen shot 2018-08-26 at 12 06 07" src="https://user-images.githubusercontent.com/327432/44626637-75816380-a928-11e8-8367-8905a5d8fb32.png">
+<img width="1440" alt="screen shot 2018-08-26 at 12 06 07" src="https://user-images.githubusercontent.com/22770093/76535867-3c660100-6484-11ea-99ad-69a1e3b6f93b.png">
 
 #### Documentation
 
