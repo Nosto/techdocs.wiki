@@ -30,6 +30,48 @@ query {
 EOF
 ```
 
+### Filtering Results
+Results can be filtered by specifying the include and exclude parameters. You can explore more parameters in the [GraphQL Playground](https://github.com/Nosto/techdocs/wiki/GraphQL:-The-Playground)
+```
+curl -0 -v -X POST https://api.nosto.com/v1/graphql \
+-u ":<token>" \
+-H 'Content-Type: application/graphql' \
+-d @- << EOF
+query {
+  session(by: BY_CID, id: $customerId) {
+    id
+    recos(
+      preview: false,
+      image: VERSION_ORIGINAL,
+      addAttributionParameters: true) {
+      category(
+        category: $categoryName,
+        minProducts: 1,
+        maxProducts: 10,
+        include: {
+          customFields: [{
+            attribute: "color",
+            values: ["white"]
+          }]
+        }
+        exclude: {
+          discounted: true
+        }
+      ) {
+        primary {
+          productId
+          url
+        }
+        batchToken
+        totalPrimaryCount
+        resultId
+      }
+    }
+  }
+}
+EOF
+```
+
 ## Session Lookup
 In order to be able to provide personalized results, we will need to look up a session either by id or by reference. You read more about managing sessions on our [onsite sessions](https://github.com/Nosto/techdocs/wiki/GraphQL:-Onsite-Sessions) wiki page.
 
