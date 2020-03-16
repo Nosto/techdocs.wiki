@@ -227,6 +227,22 @@ nostojs(api => {
 });
 ```
 
+### Upon view a general page
+
+When a page with a type - other than the ones listed here - is viewed, there's no context to be provided, so invoking the `viewOther` will suffice.
+
+```js
+nostojs(api => {
+  api.defaultSession()
+    .viewOther()
+    .setPlacements(['general-recommendations'])
+    .load()
+    .then(data => {
+      console.log(data.recommendations);
+    })
+});
+```
+
 ### Upon placing an order
 
 On all thank-you and order-confirmation views, the order confirmation metadata _must_ be passed.
