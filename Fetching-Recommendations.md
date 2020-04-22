@@ -1,5 +1,1 @@
-The mutation APIs allow you query recommendations in two different ways:
-
-### Using Raw Queries
-
-### Using Page Queries (Recommended)
+This wiki content has been moved to https://docs.nosto.com/techdocs
